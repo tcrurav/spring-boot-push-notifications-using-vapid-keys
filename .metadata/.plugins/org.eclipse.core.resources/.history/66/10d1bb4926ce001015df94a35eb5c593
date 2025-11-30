@@ -1,9 +1,0 @@
-package com.tiburcio.push.dto;
-
-import java.util.ArrayList;
-import java.util.Map;
-
-public class SubscriptionNamesDTO {
-	private ArrayList<SubscriptionName> subscriptionNames;
-	
-}
