@@ -7,6 +7,29 @@ With this project you can:
 * unsubscribe and send the notification to all other client subscriptions.
 * send a notification to any client subscription.
 
+## dependencies in this project
+
+In this project we need this dependencies:
+
+```
+<dependency>
+	<groupId>nl.martijndwars</groupId>
+	<artifactId>web-push</artifactId>
+	<version>5.1.1</version>
+</dependency>
+		
+<dependency>
+	<groupId>org.bouncycastle</groupId>
+	<artifactId>bcprov-jdk18on</artifactId>
+	<version>1.78.1</version>
+</dependency>
+
+<dependency>
+	<groupId>org.bouncycastle</groupId>
+	<artifactId>bcpkix-jdk18on</artifactId>
+	<version>1.78.1</version>
+</dependency>
+```
 
 ## Prerequisites
 
