@@ -1,0 +1,11 @@
+spring.application.name=push-notifications-using-vapid-keys
+spring.datasource.url=jdbc:mysql://localhost/db_springboot_push?useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+
+spring.datasource.username=root
+spring.datasource.password=sasa
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+spring.jpa.hibernate.ddl-auto=update
+
+vapid.public.key=BJ82iWO-GH3j9jQH_mwW0yNKjI4KK6Q9MfhTSEgAjKsFHodhjCCg2brXgTjN8TGdtMUEUR3-wlnihA6FFClWCvY
+vapid.private.key=1fCjWDJW9KipsSdfnEnUXwXVSBQ2QOMZf83OAI4mr94

@@ -1,0 +1,37 @@
+package com.tiburcio.push.services;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.security.GeneralSecurityException;
+import java.util.concurrent.ExecutionException;
+
+import org.jose4j.lang.JoseException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import nl.martijndwars.webpush.Notification;
+import nl.martijndwars.webpush.PushService;
+import nl.martijndwars.webpush.Utils;
+
+@Service
+public class PushServiceApp {
+	private final PushService pushService;
+
+	public PushServiceApp(@Value("${vapid.public.key}") String publicKey,
+			@Value("${vapid.private.key}") String privateKey, @Value("${vapid.subject}") String subject // e.g.,
+																										// "mailto:admin@tusitio.com"
+	) throws GeneralSecurityException {
+		this.pushService = new PushService();
+		pushService.setPublicKey(Utils.loadPublicKey(publicKey));
+		pushService.setPrivateKey(Utils.loadPrivateKey(privateKey));
+		pushService.setSubject(subject);
+	}
+
+	public void send(String endpoint, String p256dh, String auth, String jsonPayload) throws GeneralSecurityException,
+			IOException, JoseException, URISyntaxException, ExecutionException, InterruptedException {
+
+		Notification notification = new Notification(endpoint, p256dh, auth, jsonPayload.getBytes());
+
+		pushService.send(notification);
+	}
+}

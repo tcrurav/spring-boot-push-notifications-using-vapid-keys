@@ -1,0 +1,53 @@
+package com.tiburcio.push.controllers;
+
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tiburcio.push.dto.SubscriptionDTO;
+import com.tiburcio.push.dto.SubscriptionWithNameDTO;
+import com.tiburcio.push.entities.PushSubscription;
+import com.tiburcio.push.services.PushSubscriptionService;
+
+@CrossOrigin(origins = "*")
+@RestController
+@RequestMapping("/api/subscriptions")
+public class SubscriptionController {
+
+	@Autowired
+	private PushSubscriptionService service;
+
+	@PostMapping("/subscribe")
+	public ResponseEntity<Void> addOrUpdate(@RequestBody SubscriptionWithNameDTO dto) {
+//		System.out.println("/subscribe -----  end-point: " + dto.getSubscriptionDTO().getEndpoint());
+		service.upsertFromDto(dto.getSubscriptionDTO(), dto.getSubscriptionName());
+		return ResponseEntity.ok().build();
+	}
+
+	@PostMapping("/sendNotificationToSubscriptionName")
+	public ResponseEntity<Void> sendNotificationToSubscriptionName(@RequestBody SubscriptionDTO dto) {
+		System.out.println("/sendNotificationToSubscriptionName -----  end-point: " + dto.getEndpoint());
+		service.upsertFromDto(dto);
+		return ResponseEntity.ok().build();
+	}
+
+	@PostMapping("/deleteByEndpoint")
+	public ResponseEntity<Void> delete(@RequestBody Map<String, String> body) {
+		System.out.println("/deleteByEndpoint -----  end-point: " + body.get("endpoint"));
+		String endpoint = body.get("endpoint");
+		service.deleteByEndpoint(endpoint);
+		return ResponseEntity.noContent().build();
+	}
+
+	@GetMapping
+	public Iterable<PushSubscription> list() {
+		return service.listAll();
+	}
+}

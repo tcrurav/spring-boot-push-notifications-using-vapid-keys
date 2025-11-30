@@ -1,0 +1,5 @@
+package com.tiburcio.push.dto;
+
+public class SubscriptionNameNotificationMessageDTO {
+
+}
